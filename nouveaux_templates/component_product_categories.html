@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catégories de Produits - Grossiste Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: rgb(46, 117, 254);
+            --primary-dark: rgb(13, 13, 13);
+            --neutral-light: rgb(248, 248, 250);
+            --white: rgb(255, 255, 255);
+            --text-secondary: rgba(13, 13, 13, 0.7);
+            --accent-green: rgb(140, 255, 46);
+            --border-light: rgba(0, 0, 0, 0.08);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--neutral-light);
+            padding: 40px 20px;
+        }
+
+        .categories-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(46, 117, 254, 0.1);
+            border: 1px solid rgba(46, 117, 254, 0.2);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-light);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d6eaf8 50%, #bde0e6 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .category-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 60%, rgba(46, 117, 254, 0.1));
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .category-card:hover .category-image::after {
+            opacity: 1;
+        }
+
+        .category-content {
+            padding: 24px;
+        }
+
+        .category-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .category-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .category-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .category-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            padding: 8px 0;
+        }
+
+        .category-cta:hover {
+            gap: 12px;
+            color: rgba(46, 117, 254, 0.8);
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--accent-green);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        /* Featured Category - Premier élément plus grand */
+        .category-card:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .category-card:first-child .category-image {
+            height: 280px;
+        }
+
+        .category-card:first-child .category-name {
+            font-size: 24px;
+        }
+
+        .category-card:first-child .category-icon {
+            font-size: 64px;
+        }
+
+        /* View All Button */
+        .view-all-container {
+            text-align: center;
+        }
+
+        .view-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(46, 117, 254, 0.3);
+        }
+
+        .view-all-btn:hover {
+            background: rgba(46, 117, 254, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 117, 254, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .category-card:first-child {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .category-card:first-child .category-image {
+                height: 200px;
+            }
+
+            .category-card:first-child .category-name {
+                font-size: 20px;
+            }
+
+            .category-card:first-child .category-icon {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .category-card {
+                border-radius: 16px;
+            }
+
+            .category-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-section {
+                padding: 40px 0;
+            }
+
+            .section-header {
+                margin-bottom: 40px;
+            }
+
+            .category-image {
+                height: 160px;
+            }
+
+            .category-icon {
+                font-size: 36px !important;
+            }
+
+            .category-stats {
+                justify-content: space-around;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="categories-section">
+        <!-- Section Header -->
+        <div class="section-header fade-in-up">
+            <div class="section-badge">📦 Notre Catalogue</div>
+            <h2 class="section-title">Explorez nos Catégories</h2>
+            <p class="section-subtitle">
+                Découvrez notre large gamme de produits professionnels, soigneusement sélectionnés pour répondre aux besoins de votre activité avec des tarifs grossiste compétitifs.
+            </p>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="categories-grid">
+            <!-- Featured Category -->
+            <div class="category-card fade-in-up">
+                <div class="category-badge">★ Populaire</div>
+                <div class="category-image">
+                    <div class="category-placeholder">
+                        <div class="category-icon">📱</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Image catégorie</span>
+                    </div>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Électronique & High-Tech</h3>
+                    <p class="category-description">
+                        Smartphones, tablettes, accessoires connectés et équipements informatiques professionnels. Marques premium à prix grossiste.
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">1,200+</span>
+                            <span class="stat-label">Produits</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">-35%</span>
+                            <span class="stat-label">Remise moy.</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">Marques</span>
+                        </div>
+                    </div>
+                    <a href="#" class="category-cta">
+                        Découvrir la catégorie 
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Regular Categories -->
+            <div class="category-card fade-in-up">
+                <div class="category-image">
+                    <div class="category-placeholder">
+                        <div class="category-icon">🏠</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Image catégorie</span>
+                    </div>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Électroménager</h3>
+                    <p class="category-description">
+                        Appareils électroménagers pour professionnels et particuliers. Gros et petit électroménager.
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">800+</span>
+                            <span class="stat-label">Produits</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">-30%</span>
+                            <span class="stat-label">Remise</span>
+                        </div>
+                    </div>
+                    <a href="#" class="category-cta">
+                        Voir les produits 
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="category-card fade-in-up">
+                <div class="category-image">
+                    <div class="category-placeholder">
+                        <div class="category-icon">🏡</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Image catégorie</span>
+                    </div>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Maison & Jardin</h3>
+                    <p class="category-description">
+                        Mobilier, décoration, outillage de jardin et équipements pour l'habitat.
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">650+</span>
+                            <span class="stat-label">Produits</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">-25%</span>
+                            <span class="stat-label">Remise</span>
+                        </div>
+                    </div>
+                    <a href="#" class="category-cta">
+                        Voir les produits 
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="category-card fade-in-up">
+                <div class="category-image">
+                    <div class="category-placeholder">
+                        <div class="category-icon">👔</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Image catégorie</span>
+                    </div>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Mode & Accessoires</h3>
+                    <p class="category-description">
+                        Vêtements, chaussures, maroquinerie et accessoires de mode en gros.
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">950+</span>
+                            <span class="stat-label">Produits</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">-40%</span>
+                            <span class="stat-label">Remise</span>
+                        </div>
+                    </div>
+                    <a href="#" class="category-cta">
+                        Voir les produits 
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="category-card fade-in-up">
+                <div class="category-image">
+                    <div class="category-placeholder">
+                        <div class="category-icon">🚗</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Image catégorie</span>
+                    </div>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Auto & Moto</h3>
+                    <p class="category-description">
+                        Pièces détachées, accessoires auto-moto et équipements pour véhicules.
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">450+</span>
+                            <span class="stat-label">Produits</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">-28%</span>
+                            <span class="stat-label">Remise</span>
+                        </div>
+                    </div>
+                    <a href="#" class="category-cta">
+                        Voir les produits 
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="category-card fade-in-up">
+                <div class="category-image">
+                    <div class="category-placeholder">
+                        <div class="category-icon">💄</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Image catégorie</span>
+                    </div>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-name">Beauté & Bien-être</h3>
+                    <p class="category-description">
+                        Cosmétiques, parfums, produits de soins et accessoires beauté en gros.
+                    </p>
+                    <div class="category-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">720+</span>
+                            <span class="stat-label">Produits</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">-32%</span>
+                            <span class="stat-label">Remise</span>
+                        </div>
+                    </div>
+                    <a href="#" class="category-cta">
+                        Voir les produits 
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- View All Button -->
+        <div class="view-all-container">
+            <a href="#" class="view-all-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+                Voir Toutes les Catégories
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all category cards
+        document.querySelectorAll('.category-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Observe section header
+        observer.observe(document.querySelector('.section-header'));
+    </script>
+</body>
+</html>

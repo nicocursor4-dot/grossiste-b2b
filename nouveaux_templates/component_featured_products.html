@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produits Phares - Grossiste Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: rgb(46, 117, 254);
+            --primary-dark: rgb(13, 13, 13);
+            --neutral-light: rgb(248, 248, 250);
+            --white: rgb(255, 255, 255);
+            --text-secondary: rgba(13, 13, 13, 0.7);
+            --accent-green: rgb(140, 255, 46);
+            --border-light: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--neutral-light);
+            padding: 40px 20px;
+        }
+
+        .featured-products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card {
+            min-width: 280px;
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f0f4f8, #d6eaf8);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent-green);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .product-pricing {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .price-retail {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .price-wholesale {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .product-cta {
+            width: 100%;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .product-cta:hover {
+            background: rgba(46, 117, 254, 0.9);
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .product-card {
+                min-width: 240px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="featured-products-section">
+        <div class="section-header">
+            <h2 class="section-title">Nos Produits Phares</h2>
+            <p class="section-subtitle">
+                Découvrez une sélection de nos meilleurs produits avec des tarifs grossiste exclusifs
+            </p>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Product Cards -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>📱 Smartphone Pro</span>
+                        <div class="product-badge">-35%</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Smartphone Pro Max 128GB</h3>
+                        <p class="product-description">Smartphone dernière génération avec écran OLED 6.7"</p>
+                        <div class="product-pricing">
+                            <span class="price-retail">899€</span>
+                            <span class="price-wholesale">585€</span>
+                        </div>
+                        <button class="product-cta">Voir les détails</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>💻 Laptop Ultra</span>
+                        <div class="product-badge">Stock limité</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Laptop Ultra 15" 16GB RAM</h3>
+                        <p class="product-description">Ordinateur portable professionnel haute performance</p>
+                        <div class="product-pricing">
+                            <span class="price-retail">1299€</span>
+                            <span class="price-wholesale">845€</span>
+                        </div>
+                        <button class="product-cta">Voir les détails</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>🎧 Casque Premium</span>
+                        <div class="product-badge">Nouveauté</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Casque Audio Sans Fil Premium</h3>
+                        <p class="product-description">Casque avec réduction de bruit active et 30h d'autonomie</p>
+                        <div class="product-pricing">
+                            <span class="price-retail">249€</span>
+                            <span class="price-wholesale">162€</span>
+                        </div>
+                        <button class="product-cta">Voir les détails</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>📺 TV 4K Smart</span>
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Smart TV 4K 55" HDR</h3>
+                        <p class="product-description">Téléviseur intelligent 4K avec HDR et Android TV</p>
+                        <div class="product-pricing">
+                            <span class="price-retail">699€</span>
+                            <span class="price-wholesale">454€</span>
+                        </div>
+                        <button class="product-cta">Voir les détails</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span>⌚ Smartwatch Pro</span>
+                        <div class="product-badge">-28%</div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-name">Smartwatch Pro Sport GPS</h3>
+                        <p class="product-description">Montre connectée sport avec GPS et monitoring santé</p>
+                        <div class="product-pricing">
+                            <span class="price-retail">329€</span>
+                            <span class="price-wholesale">237€</span>
+                        </div>
+                        <button class="product-cta">Voir les détails</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-nav">
+            <button class="nav-btn" id="prev-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/>
+                </svg>
+            </button>
+            <button class="nav-btn" id="next-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        const track = document.getElementById('carousel-track');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const cards = document.querySelectorAll('.product-card');
+        
+        let currentIndex = 0;
+        const cardWidth = 280 + 24; // card width + gap
+        const visibleCards = Math.floor(window.innerWidth / cardWidth);
+        const maxIndex = Math.max(0, cards.length - visibleCards);
+
+        function updateCarousel() {
+            const translateX = -currentIndex * cardWidth;
+            track.style.transform = `translateX(${translateX}px)`;
+            
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex >= maxIndex;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+                updateCarousel();
+            }
+        });
+
+        // Initialize
+        updateCarousel();
+
+        // Auto-play carousel
+        setInterval(() => {
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            updateCarousel();
+        }, 4000);
+
+        // Responsive handling
+        window.addEventListener('resize', () => {
+            const newVisibleCards = Math.floor(window.innerWidth / cardWidth);
+            const newMaxIndex = Math.max(0, cards.length - newVisibleCards);
+            if (currentIndex > newMaxIndex) {
+                currentIndex = newMaxIndex;
+            }
+            updateCarousel();
+        });
+    </script>
+</body>
+</html>

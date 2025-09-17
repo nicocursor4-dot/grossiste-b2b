@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signaux de Confiance - Grossiste Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: rgb(46, 117, 254);
+            --primary-dark: rgb(13, 13, 13);
+            --neutral-light: rgb(248, 248, 250);
+            --white: rgb(255, 255, 255);
+            --text-secondary: rgba(13, 13, 13, 0.6);
+            --accent-green: rgb(140, 255, 46);
+            --border-light: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            padding: 40px 20px;
+        }
+
+        .trust-signals-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Partners Logos Section */
+        .partners-container {
+            margin-bottom: 80px;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            align-items: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+        }
+
+        .partner-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.05);
+            background: var(--neutral-light);
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 60px;
+            background: linear-gradient(135deg, #f0f4f8, #d6eaf8);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        /* Trust Stats */
+        .trust-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-green));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            animation: pulse 2s infinite;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .stat-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Certifications */
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .certification-badge {
+            background: var(--white);
+            border: 2px solid var(--border-light);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .certification-badge:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(46, 117, 254, 0.15);
+        }
+
+        .certification-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 20px;
+        }
+
+        .certification-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .certification-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-subtitle {
+                font-size: 24px;
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+                padding: 24px;
+            }
+
+            .trust-stats {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .certifications {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .stat-card {
+                padding: 24px 16px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certifications {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-placeholder {
+                width: 100px;
+                height: 50px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="trust-signals-section">
+        <!-- Section Header -->
+        <div class="section-header fade-in">
+            <div class="section-title">Nos Partenaires de Confiance</div>
+            <h2 class="section-subtitle">Ils nous font confiance</h2>
+            <p class="section-description">
+                Plus de 500 entreprises à travers l'Europe font confiance à notre expertise et notre réseau de distribution pour développer leur activité.
+            </p>
+        </div>
+
+        <!-- Partners Logos -->
+        <div class="partners-container fade-in">
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <div class="logo-placeholder">SAMSUNG<br>Electronics</div>
+                </div>
+                <div class="partner-logo">
+                    <div class="logo-placeholder">SONY<br>Professional</div>
+                </div>
+                <div class="partner-logo">
+                    <div class="logo-placeholder">LG<br>Business</div>
+                </div>
+                <div class="partner-logo">
+                    <div class="logo-placeholder">PHILIPS<br>Commercial</div>
+                </div>
+                <div class="partner-logo">
+                    <div class="logo-placeholder">PANASONIC<br>Systems</div>
+                </div>
+                <div class="partner-logo">
+                    <div class="logo-placeholder">BOSCH<br>Security</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Statistics -->
+        <div class="section-header fade-in">
+            <div class="section-title">Nos Résultats en Chiffres</div>
+            <h2 class="section-subtitle">Performance et Fiabilité</h2>
+        </div>
+
+        <div class="trust-stats fade-in">
+            <div class="stat-card">
+                <div class="stat-icon">🏢</div>
+                <span class="stat-number">500+</span>
+                <div class="stat-label">Entreprises Partenaires</div>
+                <p class="stat-description">PME et grands comptes nous font confiance pour leur approvisionnement</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <span class="stat-number">50K+</span>
+                <div class="stat-label">Commandes Traitées</div>
+                <p class="stat-description">Plus de 50 000 commandes traitées avec un taux de satisfaction de 99.2%</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <span class="stat-number">24h</span>
+                <div class="stat-label">Livraison Express</div>
+                <p class="stat-description">Livraison garantie en 24h partout en France métropolitaine</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💎</div>
+                <span class="stat-number">15+</span>
+                <div class="stat-label">Années d'Expertise</div>
+                <p class="stat-description">Plus de 15 ans d'expérience dans la distribution B2B</p>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="section-header fade-in">
+            <div class="section-title">Certifications & Garanties</div>
+            <h2 class="section-subtitle">Qualité Assurée</h2>
+        </div>
+
+        <div class="certifications fade-in">
+            <div class="certification-badge">
+                <div class="certification-icon">🏆</div>
+                <div class="certification-title">ISO 9001</div>
+                <div class="certification-subtitle">Qualité certifiée</div>
+            </div>
+
+            <div class="certification-badge">
+                <div class="certification-icon">🔒</div>
+                <div class="certification-title">RGPD</div>
+                <div class="certification-subtitle">Données protégées</div>
+            </div>
+
+            <div class="certification-badge">
+                <div class="certification-icon">✅</div>
+                <div class="certification-title">CE Conformity</div>
+                <div class="certification-subtitle">Normes européennes</div>
+            </div>
+
+            <div class="certification-badge">
+                <div class="certification-icon">🛡️</div>
+                <div class="certification-title">Garantie 3 ans</div>
+                <div class="certification-subtitle">Service après-vente</div>
+            </div>
+
+            <div class="certification-badge">
+                <div class="certification-icon">📞</div>
+                <div class="certification-title">Support 24/7</div>
+                <div class="certification-subtitle">Assistance dédiée</div>
+            </div>
+
+            <div class="certification-badge">
+                <div class="certification-icon">💳</div>
+                <div class="certification-title">Paiement Sécurisé</div>
+                <div class="certification-subtitle">SSL 256 bits</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer pour les animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments avec animation
+        document.querySelectorAll('.trust-stats, .partners-container, .certifications').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animation des compteurs
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.dataset.suffix || '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.dataset.suffix || '');
+                }
+            }, 20);
+        }
+
+        // Observer pour les compteurs
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && !statNumber.classList.contains('animated')) {
+                        statNumber.classList.add('animated');
+                        const text = statNumber.textContent;
+                        const number = parseInt(text.match(/\d+/)[0]);
+                        statNumber.dataset.suffix = text.replace(/\d+/, '');
+                        animateCounter(statNumber, number);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            counterObserver.observe(card);
+        });
+    </script>
+</body>
+</html>

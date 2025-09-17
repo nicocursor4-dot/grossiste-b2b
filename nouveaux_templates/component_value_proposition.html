@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avantages - Grossiste Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: rgb(46, 117, 254);
+            --primary-dark: rgb(13, 13, 13);
+            --neutral-light: rgb(248, 248, 250);
+            --white: rgb(255, 255, 255);
+            --text-secondary: rgba(13, 13, 13, 0.7);
+            --accent-green: rgb(140, 255, 46);
+            --border-light: rgba(0, 0, 0, 0.08);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            padding: 40px 20px;
+        }
+
+        .value-proposition-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(46, 117, 254, 0.1);
+            border: 1px solid rgba(46, 117, 254, 0.2);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .advantage-card {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-green));
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .advantage-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+            position: relative;
+            box-shadow: 0 12px 24px rgba(46, 117, 254, 0.2);
+        }
+
+        .advantage-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            border: 2px solid rgba(46, 117, 254, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 3s infinite;
+        }
+
+        .advantage-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .advantage-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .advantage-stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Quick Benefits Grid */
+        .quick-benefits {
+            background: var(--neutral-light);
+            border-radius: 24px;
+            padding: 48px 32px;
+            margin-top: 60px;
+        }
+
+        .benefits-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .benefit-item {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .benefit-content {
+            flex: 1;
+        }
+
+        .benefit-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .benefit-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 36px;
+            }
+
+            .advantages-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .advantage-card {
+                padding: 32px 24px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .quick-benefits {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .value-proposition-section {
+                padding: 40px 0;
+            }
+
+            .advantage-icon {
+                width: 64px;
+                height: 64px;
+                font-size: 24px;
+            }
+
+            .advantage-stats {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .benefit-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="value-proposition-section">
+        <!-- Section Header -->
+        <div class="section-header fade-in-up">
+            <div class="section-badge">⭐ Nos Avantages</div>
+            <h2 class="section-title">Pourquoi nous choisir ?</h2>
+            <p class="section-subtitle">
+                Découvrez les avantages exclusifs qui font de nous le partenaire privilégié 
+                de plus de 500 entreprises à travers l'Europe.
+            </p>
+        </div>
+
+        <!-- Main Advantages Grid -->
+        <div class="advantages-grid">
+            <!-- Advantage 1 -->
+            <div class="advantage-card fade-in-up" style="animation-delay: 0.1s;">
+                <div class="advantage-icon">💰</div>
+                <h3 class="advantage-title">Tarifs Dégressifs Exclusifs</h3>
+                <p class="advantage-description">
+                    Bénéficiez de prix professionnels avec des remises automatiques selon vos volumes d'achat. 
+                    Plus vous commandez, plus vous économisez.
+                </p>
+                <div class="advantage-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">-45%</span>
+                        <span class="stat-label">Économies max</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Paliers tarifaires</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advantage 2 -->
+            <div class="advantage-card fade-in-up" style="animation-delay: 0.2s;">
+                <div class="advantage-icon">🚚</div>
+                <h3 class="advantage-title">Livraison Express 24h</h3>
+                <p class="advantage-description">
+                    Livraison gratuite en 24-48h partout en France métropolitaine. 
+                    Suivi temps réel et service client dédié aux professionnels.
+                </p>
+                <div class="advantage-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">24h</span>
+                        <span class="stat-label">Délai moyen</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99.8%</span>
+                        <span class="stat-label">Ponctualité</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advantage 3 -->
+            <div class="advantage-card fade-in-up" style="animation-delay: 0.3s;">
+                <div class="advantage-icon">📊</div>
+                <h3 class="advantage-title">Gestion Intelligente</h3>
+                <p class="advantage-description">
+                    Dashboard professionnel avec gestion des stocks en temps réel, 
+                    historique des commandes et analyses détaillées de vos achats.
+                </p>
+                <div class="advantage-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">Real-time</span>
+                        <span class="stat-label">Mise à jour</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Rapports</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advantage 4 -->
+            <div class="advantage-card fade-in-up" style="animation-delay: 0.4s;">
+                <div class="advantage-icon">🛡️</div>
+                <h3 class="advantage-title">Garantie & Sécurité</h3>
+                <p class="advantage-description">
+                    Produits certifiés CE, garantie étendue jusqu'à 3 ans et paiements 100% sécurisés. 
+                    Votre tranquillité d'esprit est notre priorité.
+                </p>
+                <div class="advantage-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">3 ans</span>
+                        <span class="stat-label">Garantie max</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">SSL 256</span>
+                        <span class="stat-label">Cryptage</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advantage 5 -->
+            <div class="advantage-card fade-in-up" style="animation-delay: 0.5s;">
+                <div class="advantage-icon">🎯</div>
+                <h3 class="advantage-title">Support Professionnel</h3>
+                <p class="advantage-description">
+                    Équipe commerciale dédiée, formation produits et accompagnement personnalisé 
+                    pour optimiser votre activité et vos ventes.
+                </p>
+                <div class="advantage-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Disponibilité</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15min</span>
+                        <span class="stat-label">Temps réponse</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advantage 6 -->
+            <div class="advantage-card fade-in-up" style="animation-delay: 0.6s;">
+                <div class="advantage-icon">🌍</div>
+                <h3 class="advantage-title">Catalogue Européen</h3>
+                <p class="advantage-description">
+                    Plus de 5000 références des meilleures marques européennes. 
+                    Nouveautés en avant-première et exclusivités distributrices.
+                </p>
+                <div class="advantage-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5000+</span>
+                        <span class="stat-label">Références</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Marques</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Benefits Section -->
+        <div class="quick-benefits fade-in-up">
+            <h3 class="benefits-title">En un coup d'œil</h3>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <div class="benefit-content">
+                        <div class="benefit-title">Commande Express</div>
+                        <div class="benefit-desc">Interface optimisée pour commander rapidement</div>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">💳</div>
+                    <div class="benefit-content">
+                        <div class="benefit-title">Paiement Flexible</div>
+                        <div class="benefit-desc">CB, virement, crédit 30/60 jours</div>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📱</div>
+                    <div class="benefit-content">
+                        <div class="benefit-title">App Mobile</div>
+                        <div class="benefit-desc">Commandez depuis votre smartphone</div>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔄</div>
+                    <div class="benefit-content">
+                        <div class="benefit-title">Échanges Faciles</div>
+                        <div class="benefit-desc">Retours et échanges simplifiés</div>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📈</div>
+                    <div class="benefit-content">
+                        <div class="benefit-title">Analytics Avancées</div>
+                        <div class="benefit-desc">Suivez vos performances de vente</div>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎓</div>
+                    <div class="benefit-content">
+                        <div class="benefit-title">Formation Incluse</div>
+                        <div class="benefit-desc">Webinaires et supports produits gratuits</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all advantage cards
+        document.querySelectorAll('.advantage-card, .quick-benefits').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target) {
+            let current = 0;
+            const suffix = element.textContent.replace(/[\d.-]/g, '');
+            const number = parseFloat(target);
+            const increment = number / 50;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= number) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    if (suffix.includes('%')) {
+                        element.textContent = Math.floor(current) + suffix;
+                    } else {
+                        element.textContent = Math.floor(current) + suffix;
+                    }
+                }
+            }, 30);
+        }
+
+        // Animate counters when visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        if (!stat.classList.contains('animated')) {
+                            stat.classList.add('animated');
+                            const originalText = stat.textContent;
+                            const numbers = originalText.match(/[\d.-]+/);
+                            if (numbers) {
+                                animateCounter(stat, originalText);
+                            }
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.advantage-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+    </script>
+</body>
+</html>
